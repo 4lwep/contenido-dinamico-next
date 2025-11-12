@@ -1,6 +1,6 @@
 'use server'
 
-import { db } from '@/lib/db'
+import { dbP, dbC } from '@/lib/db'
 
 
 
@@ -9,7 +9,7 @@ import { db } from '@/lib/db'
 export async function obtenerProductosDB(query) {
     const sql = 'select * from `productos` where nombre like ?';
     const values = [`%${query}%`]
-    const [productos] = await db.query(sql, values);
+    const [productos] = await dbP.query(sql, values);
 
     // Introducimos un retardo artificial
     // await new Promise(resolve => setTimeout(resolve, 2000))
@@ -17,16 +17,38 @@ export async function obtenerProductosDB(query) {
     return productos
 }
 
-
 export async function obtenerProductoDB(id) {
     const sql = 'select * from productos where id = ?';
     const values = [id]
-    const [rows] = await db.query(sql, values);
+    const [rows] = await dbP.query(sql, values);
 
     // Introducimos un retardo artificial
     await new Promise(resolve => setTimeout(resolve, 2000))
 
     return rows[0]
+}
+
+
+export async function obtenerClienteDB(id) {
+    const sql = 'select * from clientes where id = ?';
+    const values = [id]
+    const [rows] = await dbC.query(sql, values);
+
+    // Introducimos un retardo artificial
+    await new Promise(resolve => setTimeout(resolve, 2000))
+
+    return rows[0]
+}
+
+export async function obtenerClientesDB(query) {
+    const sql = 'select * from `clientes` where nombre like ?';
+    const values = [`%${query}%`]
+    const [clientes] = await dbC.query(sql, values);
+
+    // Introducimos un retardo artificial
+    // await new Promise(resolve => setTimeout(resolve, 2000))
+
+    return clientes
 }
 
 

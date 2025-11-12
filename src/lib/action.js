@@ -1,6 +1,6 @@
 'use server'
 
-import { db } from '@/lib/db'
+import { dbP, dbC } from '@/lib/db'
 import { revalidatePath } from 'next/cache'
 
 
@@ -16,7 +16,7 @@ export async function nuevoProductoDB(formData) {
     const sql = 'insert into `productos` (`nombre`, `descripcion`, `precio`) values (?, ?, ?)'
     const values = [nombre, descripcion, precio];
 
-    const [result, fields] = await db.query(sql, values)
+    const [result, fields] = await dbP.query(sql, values)
     revalidatePath('/productos-db')
 }
 
@@ -30,21 +30,56 @@ export async function editarProductoDB(formData) {
     const sql = 'update productos set nombre=?, descripcion=?, precio=? where id=?'
     const values = [nombre, descripcion, precio, id];
 
-    const [result, fields] = await db.query(sql, values)
+    const [result, fields] = await dbP.query(sql, values)
     revalidatePath('/productos-db')
 }
-
-
-
 
 export async function eliminarProductoDB(formData) {
     const id = formData.get('id')
 
     const sql = 'delete from productos where id = ?'
     const values = [id]
-    await db.query(sql, values);
+    await dbP.query(sql, values);
 
     revalidatePath('/productos-db')
+}
+
+
+export async function nuevoClienteDB(formData) {
+    const nombre = formData.get('nombre')
+    const apellido = formData.get('apellido')
+    const edad = formData.get('edad')
+    const correo = formData.get('correo')
+
+    const sql = 'insert into `clientes` (`nombre`, `apellido`, `edad`, `correo`) values (?, ?, ?, ?)'
+    const values = [nombre, apellido, edad, correo];
+
+    const [result, fields] = await dbC.query(sql, values)
+    revalidatePath('/clientes-db')
+}
+
+export async function editarClienteDB(formData) {
+    const id = formData.get('id')
+    const nombre = formData.get('nombre')
+    const apellido = formData.get('apellido')
+    const edad = formData.get('edad')
+    const correo = formData.get('correo')
+
+    const sql = 'update clientes set nombre=?, apellido=?, edad=?, correo=? where id=?'
+    const values = [nombre, apellido, edad, correo, id];
+
+    const [result, fields] = await dbC.query(sql, values)
+    revalidatePath('/clientes-db')
+}
+
+export async function eliminarClienteDB(formData) {
+    const id = formData.get('id')
+
+    const sql = 'delete from clientes where id = ?'
+    const values = [id]
+    await dbC.query(sql, values);
+
+    revalidatePath('/clientes-db')
 }
 
 
