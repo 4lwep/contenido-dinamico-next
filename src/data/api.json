@@ -21,5 +21,29 @@
       "precio": 44.99,
       "createdAt": "2025-11-06T12:50:07.914Z"
     }
+  ],
+  "clientes": [
+    {
+      "id": "1",
+      "nombre": "Carmen",
+      "apellido": "Carmona",
+      "edad": 20,
+      "correo": "carlar@gmail.com"
+    },
+    {
+      "id": "2",
+      "nombre": "Víctor",
+      "apellido": "Tebas",
+      "edad": 25,
+      "correo": "victeb@gmail.com"
+    },
+    {
+      "nombre": "Meri",
+      "apellido": "Vargasssss",
+      "edad": 32,
+      "correo": "mervar@gmail.com",
+      "createdAt": "2025-11-12T11:56:41.815Z",
+      "id": "3"
+    }
   ]
 }
